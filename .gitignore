@@ -1,0 +1,8 @@
+obj*/
+*.elf
+*.o
+*.d
+*.rel
+# never commit a firmware dump: it contains your contacts, SMS and IMEI
+flash*.bin
+verify_*.bin

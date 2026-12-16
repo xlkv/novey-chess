@@ -1,0 +1,21 @@
+# Standalone chess (started from the phone's flash, no PC needed)
+NAME = chess_sa
+CHIP = 1
+LIBC_SDIO = 3
+TWO_STAGE = -1
+OBJDIR = obj_sa
+
+OBJS = $(patsubst %,$(OBJDIR)/sys/%.o,start asmcode usbio common libc syscomm syscode sdio microfat)
+OBJS += $(patsubst %,$(OBJDIR)/app/%.o,entry_sa main ui chess)
+
+include ../build_sc6531.make
+
+CFLAGS += -DSTANDALONE=1
+APP_CFLAGS += -std=c99 -I$(SYSDIR)
+
+$(OBJDIR)/$(NAME).elf: $(OBJS)
+	$(CC) $(LFLAGS) $(OBJS) -o $@
+
+$(NAME).bin: $(OBJDIR)/$(NAME).elf $(OBJDIR)/$(NAME).rel
+	$(OBJCOPY) -O binary -j .text $< $@
+	cat $(OBJDIR)/$(NAME).rel >> $@
